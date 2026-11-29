@@ -28,7 +28,7 @@ Circarii care mai aveau numere ramasera in foaier, iar ceilalti incepura sa se i
 - Nu cred ca e cazul sa intram in amanunte anatomice, ii calma Rikka-vulpea. Hai sa bem ceaiul ala. L-ai inceput, Andy? Sau il pastrai pentru sarbatorile de toamna?
 In tot acest timp, Fata-Musca mergea pe langa ei, in mod evident mai calma, desi din cand in cand ochii ii fugeau catre cer, de parca se intreba daca nu cumva de acolo cazuse.
 Andy incalzi apa intr-un ceainic de fonta, decorat cu peisaje montane, apoi o turna in cestile de portelan care erau mandria lui. Fata-Musca lua ceasca cu ambele maini de parca ar fi vrut sa-si incalzeasca palmele si sorbi cu grija.
-- Spune-ne ce iti aduci aminte, incepu Andy.
+- Spune-ne ce iti aduci aminte, incepu Andy, cu o voce de psiholog amator.
 Fata-Musca se lasa incet pe spate in scaunul pliabil pentru spectatori si ii privi pe fiecare pe rand, de parca incerca sa le ghiceasca intentiile. Se uita atenta la Andy si atinse cadranul ceasului cu un deget subtire cat creionul lui Olla-cucuveaua, casierita circului.
 - Asta imi aduce aminte de ceva.
 Mai tarziu se intrebau cu totii daca intr-adevar cand Fata-Musca a atins ceasul lui Andy, s-a luminat putin cadranul. Andy spunea ulterior ca simtise ca un curent electric care i-a trecut prin tot corpul. Se mai curentase o data si stia cum e. Cert e ca vagonul lui Andy disparu, odata cu ceainicul si cu cestile de portelan. In acea secunda Andy se gandi ca spera din suflet sa nu fi cazut pe jos si sa se fi spart. Era ziua in amiaza mare, cu doi sori pe cer, unul portocaliu mai mare si unul violet mai mititel. Cam doua secunde ramasera ca si cum ar mai fi stat inca pe scaun, dar cum acestea disparusera, se trezira pe jos. Rikko-lupul sari primul in picioare, urmat de Rikka-vulpea, amandoi in pozitie de lupta. Grok-broscoiul ramase unde era, Andy si cu Fata-Musca se ridicara mai greu ca doi bipezi ce erau. 
@@ -58,7 +58,7 @@ Toti isi indreptara privirile inspre directia indicata de Rikka-Vulpea si vazura
 - Apa... apa... sopti sfarsita Vaca-fluture.
 - Din pacate nu avem apa. Si noi murim de sete, ii spuse Grok-broscoiul.
 - Apa e in cufarul verde de deasupra cozii, indica Vaca-fluture.
-Andy sari primul, desfacu legaturile care tineau cufarul si dupa ce il puse jos, ii deschise capacul. Un val de cativa metri de apa tasni din cufar si ii acoperi pe toti intr-o ploaie racoroasa. Incepura cu totii sa limpaie insetati, in timp ce Andy se lupta sa inchida cufarul. O operatie dificila pentru ca vaca-fluture isi varase capul cu totul si sorbea cu un zgomot de vidanja. Cand vaca-fluture isi scoase pentru o clipa capul din cufar ca sa respire, Andy reusi sa tranteasca capacul si sa opreasca cascada care cadea peste ei. Toti aratau in sfarsit ca niste fiinte satisfacute, iar vaca-fluture incepu sa se tavaleasca in noroiul care se formase in jurul cufarului.
+Andy sari primul, desfacu legaturile care tineau cufarul si dupa ce il puse jos, ii deschise capacul. Un val de cativa metri de apa tasni din cufar si ii acoperi pe toti intr-o ploaie racoroasa. Incepura sa limpaie insetati, in timp ce Andy se lupta sa inchida cufarul. O operatie dificila pentru ca vaca-fluture isi varase capul cu totul si sorbea cu un zgomot de vidanja. Cand vaca-fluture isi scoase pentru o clipa capul din cufar ca sa respire, Andy reusi sa tranteasca capacul si sa opreasca cascada care cadea peste ei. Toti aratau in sfarsit ca niste fiinte satisfacute, iar vaca-fluture incepu sa se tavaleasca in noroiul care se formase in jurul cufarului impreuna cu Grok, aflat mereu in primejdie de a fi strivit de o rostogolire entuziasta a vacii-fluture.
 - Cum te cheama, vaca-fluture? o intreba direct Rikka-vulpea.
 Aceasta se opri din balaceala si ii raspunse.
 - Vaca-fluture, normal. Parintii imi ziceau Roberta.
@@ -87,9 +87,9 @@ Aceasta se uita lung la el, ofta de parca s-ar fi fortat sa nu spuna ceva, apoi 
 - Acolo stau oameni care zboara cu balonul.
 - Aha! exclama Andy. Acum inteleg. Dar noi nu avem un balon atat de mare.
 Roberta scoase un oftat lung de epuizare mentala.
-- Ma aveti pe mine. Cred ca sorii astia au efect devastator asupra creieraselor voastre.
+- Ma aveti pe mine. Cred ca sorii astia au efect devastator asupra creieraselor voastre. Cat va ocupati voi de nacela, eu o sa dau o fuga pana pana la Fortul Green Mountain sa le las cateva lazi cu apa.
 
-Andy intinse sforile pe jos si incepu sa le dea forma de patrat, trecand una pe sub cealalta si intarind cu noduri fiecare sfoara incalecata. In scurt timp aveau un fel de punga de mari dimensiuni. Cu ajutorul fete-musca o legara cu o alta sfoara ca pe o chinga sub burta Robertei, care se misca in asa fel incat sa nu nu alunece intr-o parte sau alta.
+Andy intinse sforile pe jos si incepu sa le dea forma de patrat, trecand una pe sub cealalta si intarind cu noduri fiecare sfoara incalecata. In scurt timp aveau un fel de punga de mari dimensiuni. Roberta parea ca se prabusea din cer, dar cu doua batai puternice de aripi se opri deasupra grupului care se imprastie in viteza ca sa nu fie striviti in cazul unei aterizari fortate. Cu ajutorul fete-musca legara nacela cu o alta sfoara ca pe o chinga sub burta Robertei, care se misca in asa fel incat sa nu nu alunece intr-o parte sau alta. 
 - Roberta, sigur poti sa zbori cu chestia atarnata de tine? Intreba Andy.
 - N-am incercat, dar probabil pot sa car o luna de mici dimensiuni, raspunse Roberta, falfaind usor din aripi ca sa-si pregateasca trupul pentru zbor cu incarcatura suplimentara.
 - Pe mine sa ma tina cineva in brate, ca daca o sa cad prin ochiurile nacelei nu ma mai gaseste nimeni nicioda, se ruga Grok.
@@ -105,7 +105,7 @@ Fura ultimele cuvinte inainte de a cadea intr-un hau negru-antracit.
 Un peisaj bizar se deschidea sub ei in timp ce Roberta, batand puternic din aripi, ateriza la baza unui zid care se inalta mult inspre cer incat abia se vedeau crenelurile. Sarira cu totii din nacela si Grok incepu sa sarute pamantul ca si cum l-ar fi vazut pentru prima oara. Ceea ce in cazul asta era adevarat. 
 Roberta isi desprinse chingile si impinse calabalacul inspre peretele zidului.
 - Nu sunt absolut sigura, dar cred ca suntem in Rinoceria, ii informa ea.
-Rikko-lupul incepu sa amusineze in toate partie, fara sa-si poata controla un marait cam pitigaiat, iar Rikka-Vulpoaica statea lipita de el, cu coada in jos si ochii inchisi strans. Grok terminase cu dragostea pentru suprafete tari si sigura, lasandu-se pe spate epuizat. Andy o tinea la randul lui in brate pe Fata-Musca, greu de spus daca cerea protectie sau o oferea.
+Rikko-lupul incepu sa amusineze in toate partie, fara sa-si poata controla un marait cam pitigaiat, iar Rikka-Vulpoaica statea lipita de el, cu coada in jos si ochii inchisi strans. Grok terminase cu dragostea pentru suprafete tari si sigure, lasandu-se pe spate epuizat. Andy o tinea la randul lui in brate pe Fata-Musca, greu de spus daca cerea protectie sau o oferea.
 - Adunarea, comanda Roberta cu o voce de sergent-major care avu efectul scontat: toti se starnsera in jurul ei asteptand sa auda ce are de spus. Cel mai probabil suntem pe Rinoceria. E o lume buna si frumoasa, desi mi se pare ca cetatenii ei sunt cam rigizi. Andy, pune-mi te rog in spate cufarul galben cu incrustatii rubini. Car cu mine tot felul de flecustete cu care sa putem apa, mancare sau libertate, dupa caz.
 - Libertate? intreba Grok cu voce pierita.
 - Da, dar nu cred ca pe Rinoceria o sa avem nevoie. Au abolit sclavia acum cateva mii de ani. Haideti sa cautam poarta de intrare. Sper sa fie pe aproape, altfel ne-am putea invarti cateva zile in jurul cetatii.
@@ -125,11 +125,12 @@ In departare se vedeau turlele unui castel impozant, iar drumul care mergea spre
 - Da, voi nu stiti o boaba din alte limbi. Inseamna "Mmmm-delicios". Ce ar putea fi delicios la un birou notarial? intreba Roberta cu un zambet arogant care incepea sa-l enerveze pe Grok.
 Taverna era incapatoare, cu mese si scaune din lemn masiv, necesare sa sustina greutatea excedentara a locuitorilor. Roberta se uita intamplator le ceasul de pe pieptul lui Andy si avu o revelatie. Ceasul arata ora locala. Isi impartasi gandurile si cu ceilalti, iar Rikka-Vulpea o intreba cum si-a dat seama.
 - Simplu. Ceasul lui Andy arata 9:30. Tuturor ne e foame, asa ca e ora micului-dejun.
-Andy nu era convins de loc de logica Robertei, dar ii era prea foame ca sa mai comenteze. Clientii de la celelalte mese se uiara in trecere la ei, de parca o gasca de fiinte bizare ca ei era cel mai natural lucru de vazut. Carcimarul se prezenta imediat la massa lor cu un servet pe brat, probabil semnul universal pentru meserie si ii intreba amabil ce isi doresc. Pentru ca le era ingrozitor de sete, cerura apa si sucuri.
+Andy nu era convins de loc de logica Robertei, dar ii era prea foame ca sa mai comenteze. Clientii de la celelalte mese se uiara in trecere la ei, de parca o gasca de fiinte bizare ca ei era cel mai natural lucru de vazut. Carcimarul se prezenta imediat la masa lor cu un servet pe brat, probabil semnul universal pentru meserie si ii intreba amabil ce isi doresc. Pentru ca le era ingrozitor de sete, cerura apa si sucuri.
 - De cirese, banane, struguri, mere, piersici...
 - Cirese, ceru Roberta ca sa nu cumva sa prelungeasca lista mai mult. Iar de mancare ciuperci bine rumenite si cartofi-dulci la cuptor.
 - Perfect, doamnelor si domnilor. Imediat va aduc comanda.
 Pana sa se aranjeze mai bine in scaune, carciumarul se prezenta cu o tava pe care trona o carafa cu suc de cirese, apa si pahare. Mai aveau un pic si se luau la harta, dar Roberta ii potoli cu o singura privire in care se simtea o mare dezamagire pentru comportamentul lor. Dupa ce isi potolira setea, il invitara pe carciumar sa se aseze langa ei, ceea ce acesta facu bucuros.
-- Ce frumos din partea voastra sa ma invitati sa stau si eu cu voi. Astia, arata el cu capul spre celelalte mese, nu vorbesc decat depsre cat a crescut pretul la ciuperci. Niste tarani, concluziona el cu un aer nobil.
+- Ce frumos din partea voastra sa ma invitati sa stau si eu cu voi. Astia, arata el cu capul spre celelalte mese, nu vorbesc decat despre cat a crescut pretul la ciuperci. Niste tarani, concluziona el cu un aer nobil.
 - Da, dumneavoasta aveti un aer distins, incepu Rikka discutia falfaind din gene mai abitir decat o facuse Roberta la poarta cetatii.
 - Vai doamna, cat de amabila sunteti. Grumphton, se prezenta el intinzand o laba impresionanta, dar cu unghii vopsite elegant intr-un verde-menta.
+Rikka ii prinse un deget cam cat o banana intre doua gherute de-a le ei si scutura usor in semn de salut. Gestul il nelamuri complet, dar care isi tinu gura, in timp ce incerca sa fie cat mai delicat.
