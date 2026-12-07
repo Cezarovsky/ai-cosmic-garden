@@ -5,11 +5,11 @@ Rulare: blender -b --factory-startup --python sapitou.py -- [test]
   salvează sapitou.blend; cu `test` randează și cele trei planuri de control
 
 Orientare: arena în origine; cortina artiștilor (spre foaier) e la +Y.
-Publicul e figurat simplu (siluete), ca loc de muncă pentru layout; îl înlocuim cu personaje.
+Publicul e pictat pe benzi, câte una pe fiecare rând de tribună (vezi public_pictat.py);
+ia public_pictat.png dacă există, altfel șablonul public_sablon.png.
 """
 import math
 import os
-import random
 import sys
 
 import bmesh
@@ -21,9 +21,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(AICI)))  # Film/
 from stil.wain import PALETA, pregateste_randarea, toon  # noqa: E402
 from unelte.forme import cilindru, cutie, obiect, ovoid, strung, tinteste, triunghi  # noqa: E402
 
+sys.path.insert(0, AICI)
+import public_pictat as pp  # noqa: E402
+from public_pictat import ADANC_RAND, CORTINA_LATIME, H_RAND, RANDURI, TRIBUNE_R0, UNGHI_CORTINA  # noqa: E402
+
 ARGUMENTE = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 TEST = "test" in ARGUMENTE
-random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scena = bpy.context.scene
@@ -33,9 +36,6 @@ R_ARENA = 6.5            # arena clasică de circ: 13 m diametru
 R_CORT = 17.0
 H_PERETE = 5.0           # peretele lateral al cortului
 H_VARF = 18.0
-TRIBUNE_R0, RANDURI, ADANC_RAND, H_RAND = 8.0, 11, 0.75, 0.42
-CORTINA_LATIME = math.radians(13)   # jumătate din golul tribunelor, la +Y
-UNGHI_CORTINA = math.pi / 2
 
 P = PALETA
 M = {
@@ -231,22 +231,46 @@ def figurant(bm, baza, spre, inaltime=1.0, sezand=True, haina=0, palarie=None):
         cilindru(bm, cap + Vector((0, 0, 0.09 * s)), cap + Vector((0, 0, 0.22 * s)), 0.10 * s, seg=12, mat=palarie)
 
 
+# publicul: benzi pictate, câte o bandă verticală pe fiecare rând, cu fața spre arenă
+def material_public():
+    cale = os.path.join(AICI, "public_pictat.png")
+    if not os.path.exists(cale):
+        cale = os.path.join(AICI, "public_sablon.png")
+    m = bpy.data.materials.new("PublicPictat")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N, L = nt.nodes.new, nt.links.new
+    tex = N("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(cale)
+    em = N("ShaderNodeEmission")       # pictura are deja lumina ei; o lăsăm plată, ca pe afiș
+    em.inputs["Strength"].default_value = 0.85
+    gol = N("ShaderNodeBsdfTransparent")
+    amestec = N("ShaderNodeMixShader")
+    L(tex.outputs["Color"], em.inputs["Color"])
+    L(tex.outputs["Alpha"], amestec.inputs["Fac"])
+    L(gol.outputs[0], amestec.inputs[1])
+    L(em.outputs[0], amestec.inputs[2])
+    L(amestec.outputs[0], N("ShaderNodeOutputMaterial").inputs["Surface"])
+    return m
+
+
 bm = bmesh.new()
-for i in range(RANDURI):
-    r = TRIBUNE_R0 + i * ADANC_RAND + 0.38
-    z = (i + 1) * H_RAND
-    pas = 0.62
-    for k in range(int(2 * math.pi * r / pas)):
-        a = 2 * math.pi * k / int(2 * math.pi * r / pas) + random.uniform(-0.01, 0.01)
-        if in_golul_cortinei(a, 0.03) or random.random() > 0.55:
-            continue
-        baza = Vector((r * math.cos(a), r * math.sin(a), z))
-        copil = random.random() < 0.25
-        in_picioare = copil and random.random() < 0.5     # copiii sar în picioare
-        palarie = random.choice([None, None, None, len(HAINE) + 1, random.randrange(len(HAINE))])
-        figurant(bm, baza, (0, 0, 0), 0.65 if copil else 1.0, sezand=not in_picioare,
-                 haina=random.randrange(len(HAINE)), palarie=None if copil else palarie)
-obiect("Public", bm, HAINE + [M["piele"], M["negru"]], C_PUBLIC)
+uv = bm.loops.layers.uv.new("UVMap")
+for banda in pp.benzi():
+    n = max(1, math.ceil((banda["s1"] - banda["s0"]) / 0.5))   # o coloană la jumătate de metru
+    coloane = []
+    for k in range(n + 1):
+        s = banda["s0"] + (banda["s1"] - banda["s0"]) * k / n
+        coloane.append([(bm.verts.new(pp.punct_3d(banda, s, h)), pp.pixel(banda, s, h)) for h in (0, pp.H_BANDA)])
+    for k in range(n):
+        colt = (coloane[k][0], coloane[k + 1][0], coloane[k + 1][1], coloane[k][1])
+        f = bm.faces.new([v for v, _ in colt])
+        for bucla, (_, (x, y)) in zip(f.loops, colt):
+            bucla[uv].uv = (x / pp.LATURA, 1 - y / pp.LATURA)
+C_PICTAT = colectie("PublicPictat")
+public = obiect("PublicPictat", bm, material_public(), C_PICTAT, neted=False)
+public.visible_shadow = False
 
 bm = bmesh.new()  # orchestra în balcon
 for x in (-1.8, -0.6, 0.6, 1.8):
@@ -320,7 +344,10 @@ for nume, (loc, tinta, lens) in CAMERE.items():
     scena.collection.objects.link(cam)
 scena.camera = bpy.data.objects["Cam_tribuna"]
 
-pregateste_randarea(scena)
+contur = pregateste_randarea(scena)
+contur.select_by_collection = True      # fără contur pe dreptunghiurile benzilor pictate
+contur.collection = C_PICTAT
+contur.collection_negation = "EXCLUSIVE"
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(AICI, "sapitou.blend"))
 if TEST:
     scena.render.resolution_percentage = 50
