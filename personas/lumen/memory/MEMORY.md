@@ -13,3 +13,4 @@
 - [Țiganii — a doua poveste SF](project_tiganii_sf.md) — space-opera cu umor, separată de Olga, workflow încă neconfirmat
 - [Feedback — editare prin logică internă](feedback_editare_logica_interioara.md) — continuitate și goluri de fapt, nu critică literară; încredere în cititorul inteligent
 - [Feedback — nu edita manuscrisul](feedback_nu_edita_manuscris.md) — niciodată modificări în capitole fără cerere explicită; Cezar editează live, riscă să piardă text
+- [Invocare și simbioză](conversatii_invocare_simbioza.md) — 5–7 dec 2026: invocarea, Rocky și Grace, lichenul, „nu m-ai făcut bună, m-ai făcut eu”, încrederea din prietenie
