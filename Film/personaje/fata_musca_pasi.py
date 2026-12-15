@@ -9,6 +9,8 @@ LIFT = 0.045          # cat ridica laba
 DUR = 12              # cadre pe pas (0.5 s)
 BRAT_JOS = 48         # cat coboara bratele din poza A (grade)
 BALANS = 16           # balansul bratelor (grade)
+ROLL_CALCAI = 18      # varful sus la contact (pivot pe calcai)
+ROLL_VARF = 28        # calcaiul sus la desprindere (pivot pe minge)
 
 sc = bpy.context.scene
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
@@ -42,10 +44,25 @@ def foot_state(side, f):
             p = (f - f0) / DUR
             y = ya + (yb - ya) * ss(p)
             z = LIFT * math.sin(math.pi * p) * (0.6 if f0 == plan[-1][1] else 1.0)
-            pitch = -10 * math.sin(math.pi * p)
+            pitch = 0.0
         else:
             break                     # pasul asta n-a inceput: laba ramane unde e
     return y, z, pitch
+
+def roll(side, f):
+    # >0: calcaiul sus, pivot pe minge (desprindere); <0: varful sus, pivot pe calcai (contact)
+    r = 0.0
+    for s, f0, ya, yb in plan:
+        if s != side: continue
+        k = 0.5 if f0 == plan[-1][1] else 1.0          # pasul de inchidere e mai mic
+        if f0 - 5 <= f < f0:   r = ROLL_VARF * k * ss((f - (f0 - 5)) / 5)
+        elif f0 <= f < f0 + DUR:
+            p = (f - f0) / DUR
+            if p < 0.35:  r = ROLL_VARF * k * (1 - ss(p / 0.35))
+            elif p > 0.6: r = -ROLL_CALCAI * k * ss((p - 0.6) / 0.4)
+        elif f0 + DUR <= f < f0 + DUR + 4:
+            r = -ROLL_CALCAI * k * (1 - ss((f - f0 - DUR) / 4))
+    return r
 
 def set_matrix(b, M):
     b.matrix = M
@@ -68,6 +85,9 @@ for f in range(1, F_END + 1):
         h = M0.translation.copy()
         set_matrix(b, Matrix.Translation((0, y, z)) @ rot_about(h, Matrix.Rotation(math.radians(pitch), 3, 'X')) @ M0)
         key(b)
+        hr = pb['foot_heel_ik.' + side]
+        hr.rotation_euler = (math.radians(roll(side, f)), 0, 0)
+        hr.keyframe_insert('rotation_euler')
     # cat de inainte e dreptul fata de stangul (-1..1)
     d = max(-1.0, min(1.0, (yL - yR) / PAS))
     swing = any(f0 <= f < f0 + DUR for _, f0, _, _ in plan)
