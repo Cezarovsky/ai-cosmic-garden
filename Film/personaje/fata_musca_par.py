@@ -101,7 +101,7 @@ def grow(root, n, L, lift):
         g = Vector((0, 0, -1))
         d = (d + g * (0.10 + 1.1 * t ** 1.3) + (p - cap_c).normalized() * lift * (1 - t)).normalized()
         q = fereastra(p + d * ds)
-        off = 0.0025 + lift * 0.05 + 0.012 * t
+        off = 0.002 + lift * 0.04 + 0.005 * t
         hit = bvh.find_nearest(q)
         if hit[0] is not None:
             loc, nn = hit[0], hit[1]
@@ -119,7 +119,7 @@ def length_for(p):
 # --- ghiduri
 ghid_r = sample_roots(N_GHID)
 G = []
-lifts = RNG.random(N_GHID) * 0.07 + 0.02     # volum: "par bogat"
+lifts = RNG.random(N_GHID) * 0.025 + 0.008   # volum mic: parul sta pe langa cap
 for (p, n), lf in zip(ghid_r, lifts):
     G.append(np.array(grow(p, n, length_for(p), lf)))
 G = np.array(G)                                   # (N_GHID, NP, 3)
@@ -138,7 +138,7 @@ own = G[nn3[:, 0]]                                        # suvita proprie
 off0 = KR - blend[:, 0, :]
 clump = (0.9 * tt ** 0.6)[None, :, None] * (0.6 + 0.4 * RNG.random((N_COPII, 1, 1)))
 base = blend * (1 - clump) + own * clump
-spread = (1 - clump) * (1 + 0.6 * tt[None, :, None])
+spread = (1 - clump) * (1 + 0.3 * tt[None, :, None])
 P = base + off0[:, None, :] * spread
 P += RNG.normal(0, 1, (N_COPII, 1, 3)) * 0.0008 * tt[None, :, None] ** 2   # fire rebele
 # valuri pe fire, cu faza suvitei proprii -> valuri coerente pe suvita
@@ -154,7 +154,7 @@ S_, N_ = frames(P)
 arcK = np.concatenate([np.zeros((N_COPII, 1)), np.cumsum(np.linalg.norm(np.diff(P, axis=1), axis=2), axis=1)], 1)
 env = np.clip((arcK - 0.05) / 0.10, 0, 1) ** 1.5 * VAL_AMPL * (0.8 + 0.4 * arcK / arcK[:, -1:])
 w = 2 * np.pi * arcK / lam[own_i][:, None] + phase[own_i][:, None] + RNG.normal(0, 0.25, (N_COPII, 1))
-P = P + S_ * (env * np.sin(w))[..., None] + N_ * (0.4 * env * np.cos(w))[..., None]
+P = P + S_ * (env * np.sin(w))[..., None] + N_ * (0.2 * env * np.cos(w))[..., None]
 # scurtare individuala usoara
 cut = np.clip(1 - np.abs(RNG.normal(0, 0.06, N_COPII)), 0.82, 1)
 
@@ -166,7 +166,7 @@ for k in range(N_COPII):
         hit = bvh.find_nearest(q)
         if hit[0] is not None:
             loc, nn = hit[0], hit[1]
-            off = 0.0015 + 0.006 * tt[i]
+            off = 0.0012 + 0.003 * tt[i]
             if (q - loc).dot(nn) < off:
                 P[k, i] = loc + nn * off
     # aplica scurtarea: reesantioneaza pe primele cut[k] din lungime

@@ -16,6 +16,8 @@ cad = {  # nume: (tinta, directie, distanta, lentila)
     'spate_tot': (Vector((0, 0, 0.80)), Vector((-0.55, 1, 0.12)), 2.5, 50),
     'profil_tot': (Vector((0, 0, 0.80)), Vector((1, 0.35, 0.08)), 2.5, 50),
     'spate_drept': (Vector((0, 0, 0.80)), Vector((0, 1, 0.1)), 2.5, 50),
+    'picioare': (Vector((0, 0, 0.32)), Vector((0.35, -1, 0.15)), 1.3, 50),
+    'pantofi': (Vector((0, -0.05, 0.04)), Vector((0.55, -1, 0.5)), 0.55, 50),
     'tot': (Vector((0, 0, 0.70)), Vector((0.3, -1, 0.1)), 3.2, 50),
 }
 for v in vederi:
