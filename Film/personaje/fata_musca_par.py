@@ -15,6 +15,8 @@ VAL_LAMBDA, VAL_AMPL = 0.13, 0.020
 RAZA = 0.00045
 
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
+arm.data.pose_position = 'REST'          # construim pe poza de repaus, nu pe cadrul animat
+bpy.context.view_layer.update()
 face = bpy.data.objects['Face.001']
 pulover = bpy.data.objects.get('Fata_rochie') or bpy.data.objects['Object_0.001']   # haina pe care cade parul
 dg = bpy.context.evaluated_depsgraph_get()
@@ -223,5 +225,6 @@ Lk.new(bs.outputs['BSDF'], out.inputs['Surface'])
 cv.materials.append(m)
 
 fe.to_mesh_clear(); pe.to_mesh_clear()
+arm.data.pose_position = 'POSE'
 bpy.ops.wm.save_mainfile()
 print('OK par', N_COPII, 'fire')

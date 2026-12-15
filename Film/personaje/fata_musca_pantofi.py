@@ -17,6 +17,8 @@ CUL, TALPA, SCLIPICI = VARIANTE[var]
 VOX = 0.0012
 
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
+arm.data.pose_position = 'REST'          # construim pe poza de repaus, nu pe cadrul animat
+bpy.context.view_layer.update()
 body = bpy.data.objects['Face.001']; me = body.data
 M = np.array(body.matrix_world)
 W = np.array([v.co for v in me.vertices]) @ M[:3, :3].T + M[:3, 3]
@@ -216,5 +218,6 @@ for side in ('L', 'R'):
     am = ob.modifiers.new('Armature', 'ARMATURE'); am.object = arm
     print(name, len(mesh.vertices), 'vertecsi')
 
+arm.data.pose_position = 'POSE'
 bpy.ops.wm.save_mainfile()
 print('OK pantofi', var)

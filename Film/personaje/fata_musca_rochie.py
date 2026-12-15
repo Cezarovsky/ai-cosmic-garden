@@ -11,6 +11,8 @@ EVAZAT = 0.42                     # cat se largeste poala spre tiv (m pe m de in
 VOXEL = 0.0045
 
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
+arm.data.pose_position = 'REST'          # construim pe poza de repaus, nu pe cadrul animat
+bpy.context.view_layer.update()
 body = bpy.data.objects['Face.001']
 dg = bpy.context.evaluated_depsgraph_get()
 AM = arm.matrix_world
@@ -85,6 +87,7 @@ for z in zs:
     c = W[(np.abs(W[:, 2] - zz) < 0.012) & (np.abs(W[:, 0]) < 0.04), 1]
     YC.append((c.min() + c.max()) / 2)
 YC = np.convolve(np.r_[[YC[0]] * 4, YC, [YC[-1]] * 4], np.ones(9) / 9, 'valid')
+YC[:] = YC[0]                                      # axa fixa: altfel fata poalei se muta inainte la talie
 for i, z in enumerate(zs):
     if z < z_sold - 0.05:
         continue
@@ -95,13 +98,23 @@ for i, z in enumerate(zs):
         hit = bvh.ray_cast(o, d, 0.4)
         R[i, j] = (hit[3] if hit[0] is not None else 0.1) + LARG + 0.004
     R[i] = np.maximum(R[i], np.convolve(np.r_[R[i][-2:], R[i], R[i][:2]], np.ones(5) / 5, 'valid'))
-# fara forma: niciodata mai ingusta in jos; evazare liniara
+# fara forma: pe fiecare directie o linie DREAPTA de la subrat la tiv, tangenta la corp
+# (nu urmareste burta -> nu face burtica), cu evazare minima EVAZAT * 0.6
+dz = zs[0] - zs                                   # cat de jos, fata de subrat
+SUS = dz < 0.03                                   # primii 3 cm: urmeaza corpul, fara panta (altfel dz mic -> panta uriasa)
+Rt = R[0].copy()
+_win = np.stack([np.roll(Rt, k) for k in range(-5, 6)])
+Rt = np.minimum(Rt, np.median(_win, 0) + 0.004)    # o raza care a nimerit bratul la subrat nu mai umfla poala
+R[SUS] = np.minimum(R[SUS], Rt[None, :] + 0.01)
+Rt = np.maximum(Rt, (np.roll(Rt, 1) + np.roll(Rt, -1)) / 2)
+# evazare minima pe directii (th=0 e in fata): fata aproape verticala, laturile in A, spatele putin
+panta = EVAZAT * (0.12 + 0.55 * np.sin(th) ** 2 + 0.15 * np.clip(-np.cos(th), 0, 1))
 for i in range(1, len(zs)):
-    R[i] = np.maximum(R[i], R[i - 1] + EVAZAT * 0.01 * (0.4 + 0.6 * min(1, (zs[0] - zs[i]) / 0.25)))
-# netezire pe verticala (fara talie)
-for _ in range(25):
-    R[1:-1] = np.maximum(R[1:-1], (R[:-2] + R[2:]) / 2)
-    R = np.maximum(R, (np.roll(R, 1, 1) + np.roll(R, -1, 1)) / 2)
+    if SUS[i]: continue
+    panta = np.maximum(panta, (R[i] - Rt) / dz[i])
+for _ in range(4):                                 # pante line intre directii vecine
+    panta = np.maximum(panta, (np.roll(panta, 1) + np.roll(panta, -1)) / 2)
+R = np.maximum(Rt[None, :] + panta[None, :] * dz[:, None], np.where(SUS[:, None], R, 0))
 bm = bmesh.new()
 rings = []
 for i, z in enumerate(zs):
@@ -260,5 +273,6 @@ mesh.materials.clear(); mesh.materials.append(m)
 pul = bpy.data.objects['Object_0.001']
 pul.hide_render = True; pul.hide_set(True)
 
+arm.data.pose_position = 'POSE'
 bpy.ops.wm.save_mainfile()
 print('OK rochie')

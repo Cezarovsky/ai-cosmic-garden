@@ -11,6 +11,8 @@ SPATE = 0.62             # cat de tare se departeaza de spate (peste poala evaza
 NU, NS = 48, 16
 
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
+arm.data.pose_position = 'REST'          # construim pe poza de repaus, nu pe cadrul animat
+bpy.context.view_layer.update()
 AM = arm.matrix_world
 def bone_w(n, tail=False):
     b = arm.pose.bones[n]; return AM @ (b.tail if tail else b.head)
@@ -137,5 +139,6 @@ for side, sg in (('L', 1), ('R', -1)):
     ob.matrix_world = Matrix.Translation(root)
     print(name, 'lungime', round(Lng, 3), 'radacina', tuple(round(c, 3) for c in root))
 
+arm.data.pose_position = 'POSE'
 bpy.ops.wm.save_mainfile()
 print('OK aripi')
