@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 CULOARE = (0.52, 0.66, 0.80)      # albastru-pal, ca ochii; usor de schimbat
 CULOARE_MODEL = (0.96, 0.92, 0.82)
 LARG = 0.010                      # cat sta rochia departe de corp, sus
-EVAZAT = 0.42                     # cat se largeste poala spre tiv (m pe m de inaltime)
+EVAZAT = 0.24                     # cat se largeste poala spre tiv (m pe m de inaltime)
 VOXEL = 0.0045
 
 arm = bpy.data.objects['Stylized Cartoon Girl Character']
@@ -216,8 +216,16 @@ wn /= wn.sum(1, keepdims=True)
 WD = (WG[idx_near] * wn[..., None]).sum(1)
 legs = [gi[n] for n in gi if n.startswith(('DEF-thigh', 'DEF-shin', 'DEF-foot', 'DEF-toe'))]
 pelvis = gi['DEF-spine']
-low = P[:, 2] < z_sold + 0.04                               # poala: doar 30% din picioare
-WD[np.ix_(low, legs)] *= 0.3
+low = P[:, 2] < z_sold + 0.04                               # poala: legata lin de coapse
+# nu din cel mai apropiat vertex (sare brusc de pe un picior pe altul -> cuta in V la mijloc),
+# ci o trecere lina stanga-dreapta, care creste de la sold spre tiv
+WD[np.ix_(low, legs)] = 0.0
+xL = bone_w('DEF-thigh.L').x
+_ss = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
+jos = _ss((z_sold + 0.04 - P[low, 2]) / 0.30)
+lat = _ss(0.5 + P[low, 0] / (4 * abs(xL)) * np.sign(xL))
+WD[low, gi['DEF-thigh.L']] = 0.35 * jos * lat
+WD[low, gi['DEF-thigh.R']] = 0.35 * jos * (1 - lat)
 WD[:, pelvis] += np.clip(1 - WD.sum(1), 0, 1)
 WD /= np.maximum(WD.sum(1, keepdims=True), 1e-6)
 for gidx in np.nonzero(WD.max(0) > 0.001)[0]:

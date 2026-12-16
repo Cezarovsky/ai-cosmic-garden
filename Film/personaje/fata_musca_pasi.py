@@ -18,7 +18,8 @@ LEGANARE = 0.016      # cat se muta bazinul spre piciorul de sprijin
 YAW, RULIU = 6, 4     # rotatia bazinului (grade) si caderea soldului piciorului din aer
 INTARZIERE_BRAT, INTARZIERE_ANTEBRAT, INTARZIERE_CAP = 2, 4, 3
 INTARZIERE_MANA = 6   # palma vine cu 2 cadre dupa cot (overlapping action)
-MANA = 6              # cat se indoaie palma din balans (grade)
+MANA_URMA = 0.6       # cat din intarzierea bratului preia palma
+MANA_DESF = 15        # palmele putin desfacute in afara (grade, la cererea lui Cezar)
 ROLL_CALCAI = 18      # varful sus la contact (pivot pe calcai)
 ROLL_VARF = 28        # calcaiul sus la desprindere (pivot pe minge)
 
@@ -93,6 +94,16 @@ def d_of(f):    # cat de inainte e dreptul fata de stangul (-1..1)
     f = max(1, min(F_END, f))
     return max(-1.0, min(1.0, (yL[f][0] - yR[f][0]) / PAS))
 
+# balansul bratelor: sinusoida lina, nu direct din talpi (talpile stau pe loc -> platouri si smucituri)
+_raw = {f: d_of(f) * env(f) for f in range(-20, F_END + 21)}
+_G = [math.exp(-0.5 * (k / 3.5) ** 2) for k in range(-9, 10)]
+_SM = {f: sum(g * _raw[max(-20, min(F_END + 20, f + k))] for g, k in zip(_G, range(-9, 10))) / sum(_G)
+       for f in range(-10, F_END + 11)}
+def brat_fata(f, sg):   # >0 = bratul e in fata (lin, -1..1)
+    return _SM[max(-10, min(F_END + 10, round(f)))] * sg
+def unghi_brat(fw):     # rotatia pe X: in fata doar BALANS_FATA din cat merge in spate
+    return -BALANS * fw * (BALANS_FATA if fw > 0 else 1.0)
+
 def zero(b):
     b.location = (0, 0, 0); b.rotation_quaternion = (1, 0, 0, 0); b.rotation_euler = (0, 0, 0)
     bpy.context.view_layer.update()
@@ -148,20 +159,20 @@ for f in FR:
         b = pb['upper_arm_fk.' + side]
         par = b.parent.matrix @ b.parent.bone.matrix_local.inverted() @ b.bone.matrix_local
         hh = par.translation.copy()
-        da = d_of(f - INTARZIERE_BRAT) * env(f - INTARZIERE_BRAT)
-        s_ = -da * sg
-        R = Matrix.Rotation(math.radians(BALANS * (s_ * BALANS_FATA if s_ > 0 else s_)), 3, 'X') @ Matrix.Rotation(math.radians(BRAT_JOS * sg), 3, 'Y')
+        fw = brat_fata(f - INTARZIERE_BRAT, sg)
+        R = Matrix.Rotation(math.radians(unghi_brat(fw)), 3, 'X') @ Matrix.Rotation(math.radians(BRAT_JOS * sg), 3, 'Y')
         set_matrix(b, rot_about(hh, R) @ par)
         key(b)
         fa = pb['forearm_fk.' + side]
         fa.rotation_mode = 'XYZ'
-        dfa = d_of(f - INTARZIERE_ANTEBRAT) * env(f - INTARZIERE_ANTEBRAT)
-        fa.rotation_euler = (math.radians(6 + 6 * max(0.0, -dfa * sg)), 0, 0)   # se indoaie mai mult cand bratul vine inainte
+        fwa = brat_fata(f - INTARZIERE_ANTEBRAT, sg)
+        fa.rotation_euler = (math.radians(6 + 6 * max(0.0, fwa)), 0, 0)   # cotul se indoaie putin cand bratul e in fata
         fa.keyframe_insert('rotation_euler')
         h = pb['hand_fk.' + side]
         h.rotation_mode = 'XYZ'
-        dh = d_of(f - INTARZIERE_MANA) * env(f - INTARZIERE_MANA)
-        h.rotation_euler = (math.radians(3 + MANA * (-dh * sg)), 0, 0)   # palma ramane in urma bratului
+        # palma ramane in urma: arata unde era bratul acum cateva cadre (overlapping action)
+        urma = unghi_brat(brat_fata(f - INTARZIERE_MANA, sg)) - unghi_brat(fw)
+        h.rotation_euler = (math.radians(3 + MANA_URMA * urma), 0, math.radians(MANA_DESF * sg))
         h.keyframe_insert('rotation_euler')
 
 # Motion Paths pentru Cezar: incheieturile si gleznele, vizibile direct in viewport
